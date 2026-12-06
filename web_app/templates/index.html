@@ -1,40 +1,56 @@
 <html lang="en-GB">
-<head><link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+<head>
+  {% block head %}
+  
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  {% block styles %}
+  {{ bootstrap.load_css() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+  {% endblock %}
+
 <title>DASAD List View</title>
+{% endblock %}
 </head>
 <body lang="en-GB">
+{% block scripts %}
+{{bootstrap.load_js()}}
+{% endblock %}
 <button class="esc" onclick="
   window.open('http://google.com', '_newtab');
   window.location.replace('http://google.com');
 ">Quick Exit</button>
 
-<a href="{{ url_for('map_view', location=loc, distance=dist)}}"><button>Map View</button></a>
-<a href="{{ url_for('all_charity_list', page=1)}}"><button>All Charities</button></a>
+<a href="{{ url_for('map_view', location=loc, distance=dist)}}"><button class="btn btn-primary">Map View</button></a>
+<a href="{{ url_for('all_charity_list', page=1)}}"><button class="btn btn-primary">All Charities</button></a>
 {% if err=="True" %}
 <script>alert("Not accepted location, redicrecting to main list view")</script>
 {% endif %}
 
 <h1> Enter Location</h1>
 <form method="post", action="{{url_for('location_filter')}}">
-       Postcode:
+       <label class="form-label">Postcode:</label>
        <!--Postcode regex from Gov.UK @ https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/488478/Bulk_Data_Transfer_-_additional_validation_valid_from_12_November_2015.pdf-->
        <!-- Used to prevent injection attacks in this search-->
-       <input required type="search" name="loc"
+       <input class=" form-control form-control-sm" 
+            required type="search" name="loc"
                placeholder={{loc}}
                value="{{loc}}"
                pattern="^([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([AZa-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9]?[A-Za-z])))) [0-9][A-Za-z]{2})$"></input>
        <br>
        <br>
-       distance:
-        <input required type="number" name="dist"
+       <label class="form-label"> Distance (km): </label>
+        <input 
+               class="form-control form-control-sm"
+               required type="number" name="dist"
                placeholder={{dist}}
                value="{{dist}}"
                min = 0 
                max = 1000></input>
-       km
        <br>
        <br>
-        <button type="submit" >Submit</button>
+        <button class="btn btn-primary" type="submit" >Submit</button>
 </form>
 <!--Appends results to page, only if there is results. |safe, marks the result string as safe (string built in app.py)-->
 <ul class='result'>

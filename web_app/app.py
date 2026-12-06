@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template, redirect, url_for, session, flash
+from flask_bootstrap import Bootstrap5
 import queries
 from geopy.geocoders import Nominatim
 from geopy.extra.rate_limiter import RateLimiter
@@ -8,6 +9,7 @@ USER_AGENT = "DASAD/0.1"
 DELAY = 1
 PAGE_LIMIT = 10
 app = Flask(__name__)
+bootstrap = Bootstrap5(app)
 geolocator = Nominatim(user_agent=USER_AGENT)
 geocode = RateLimiter(geolocator.geocode, min_delay_seconds=DELAY)
 

@@ -1,5 +1,9 @@
 <html lang="en-GB">
-<head><link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+<head>
+        {% block head %}
+  
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
      crossorigin=""/>
@@ -13,6 +17,13 @@
             const allCharitiesURL = {{ url_for("get_all_charity_info")|tojson }}
             const SCRIPT_ROOT = {{ request.script_root|tojson}}
         </script>
+
+
+  {% block styles %}
+  {{ bootstrap.load_css() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+  {% endblock %}
+{% endblock %}
 <title>DASAD Map View</title>
 
 </head>
@@ -22,30 +33,35 @@
   window.location.replace('http://google.com');
 ">Quick Exit</button>
 </body>
+{% block scripts %}
+{{bootstrap.load_js()}}
+{% endblock %}
 <div id=extra>
-<a href="{{ url_for('location_filter', loc=loc, dist=dist)}}"><button>List View</button></a>
-<a href="{{ url_for('all_map')}}"><button>All Charities</button></a>
+<a href="{{ url_for('location_filter', loc=loc, dist=dist)}}"><button class="btn btn-primary">List View</button></a>
+<a href="{{ url_for('all_map')}}"><button class="btn btn-primary">All Charities</button></a>
 </div>
 <form id="locinfo" method="post", action="{{url_for('all_map')}}">
-       Postcode:
+   <label class="form-label">Postcode:</label>
        <!--Postcode regex from Gov.UK @ https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/488478/Bulk_Data_Transfer_-_additional_validation_valid_from_12_November_2015.pdf-->
        <!-- Used to prevent injection attacks in this search-->
-       <input required type="search" name="loc"
+       <input class=" form-control form-control-sm" 
+            required type="search" name="loc"
                placeholder={{loc}}
                value="{{loc}}"
                pattern="^([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([AZa-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9]?[A-Za-z])))) [0-9][A-Za-z]{2})$"></input>
        <br>
        <br>
-       distance:
-        <input required type="number" name="dist"
+       <label class="form-label"> Distance (km): </label>
+        <input 
+               class="form-control form-control-sm"
+               required type="number" name="dist"
                placeholder={{dist}}
-               value={{dist}}
+               value="{{dist}}"
                min = 0 
                max = 1000></input>
-       km
        <br>
        <br>
-        <button type="submit" >Submit</button>
+        <button class="btn btn-primary" type="submit" >Submit</button>
 </form>
 
  <div id="map"></div>
