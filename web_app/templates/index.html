@@ -17,7 +17,7 @@
 {% block scripts %}
 {{bootstrap.load_js()}}
 {% endblock %}
-<button class="esc" onclick="
+<button class="btn btn-danger" onclick="
   window.open('http://google.com', '_newtab');
   window.location.replace('http://google.com');
 ">Quick Exit</button>
@@ -52,25 +52,24 @@
        <br>
         <button class="btn btn-primary" type="submit" >Submit</button>
 </form>
-<!--Appends results to page, only if there is results. |safe, marks the result string as safe (string built in app.py)-->
-<ul class='result'>
+<!--Appends results to page -->
+<div class='list-group'>
   {% if err == "False" and dist and dist != "Distance" %}
   {% for c in charities %}
-    <li class="card">
-    <button onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="card_button",  tabindex="0">
-    <div>
-                <h2>{{c[1]}}</h2>
+    <button type="button" onclick="location.href='{{url_for('charity_page',index=c[0])}}';" class="list-group-item list-group-item-action card border-primary mb-3",  tabindex="0">
+    <div class="card-body">
+                <h2 class="card-title">{{c[1]}}</h2>
                 <br>
                 <br>
-               {{c[2]}}, {{'%0.2f'|format(c[5]/1000 |float)}}km away
+               <p class="card-text">{{c[2]}}, {{'%0.2f'|format(c[5]/1000 |float)}}km away</p>
                 <br>
                 <br>
-               {{c[4]}}
+               <p class="card-text">{{c[4]}}</p>
                 <br>
                 <br>
                 <br>
                 <br>
-                <a href='{{c[3]}}'> {{c[3]}} </a>
+                <a class="card-link" href='{{c[3]}}'> {{c[3]}} </a>
                 <br>
                 <br>
                 <br>
@@ -78,52 +77,50 @@
                 </div>
        </a>
     </button>
-    </li>
   {% endfor %}
 
 
   {% else %}
     {% for c in charities %}
-      <li class="card">
-      <button onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="card_button", tabindex="0">
-        <div>
-              <h2>{{c[1]}}</h2>
+      <button type="button" onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="list-group-item list-group-item-action card border-primary mb-3", tabindex="0">
+        <div class="card-body">
+              <h2 class="card-title">{{c[1]}}</h2>
               
               <br>
               <br>
-              {{c[3]}}
+              <p class="card-text">{{c[3]}}</p>
               <br>
               <br>
               <br>
               <br>
-              <a class="link", href='{{c[2]}}'> {{c[2]}} </a>
+              <a class="card-link", href='{{c[2]}}'> {{c[2]}} </a>
               <br>
               <br>
               <br>
 
               </div>
       </button>
-      </li>
   {% endfor %}
 {% endif %}
-</ul>
+    </div>
 
-<div>
-<ul class='pagination'>
+
+<nav aria-label="results pages">
+<ul class='pagination pagination-lg justify-content-center'>
   {% for p in range(1, num_pages + 1) %}
 {% if p == curr_page %}
-  <li><u>{{p}}</u></li>
+  <li class="page-item active" aria-current="page"><span class="page-link">{{p}}</span></li>
 {% else %}
     {% if func == "search_charity_list" %}
-      <li><a href={{url_for(func, page=p, location=loc, distance=dist, current_dist=current_dist)}}>{{p}}</a></li>
+      <li class="page-item"><a class="page-link" href={{url_for(func, page=p, location=loc, distance=dist, current_dist=current_dist)}}>{{p}}</a></li>
     {% else %}
-      <li><a href={{url_for(func, page=p)}}>{{p}}</a></li>
+      <li class="page-item"><a class="page-link" href={{url_for(func, page=p)}}>{{p}}</a></li>
     {% endif %}
 
 {% endif %}
 
 {% endfor %}
 </ul> 
-  </div>
+</nav>
 </body>
 </html>

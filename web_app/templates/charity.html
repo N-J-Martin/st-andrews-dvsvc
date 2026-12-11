@@ -1,16 +1,25 @@
 <html lang="en-GB">
-<head><link rel="stylesheet" href="{{url_for('static', filename='index.css')}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">  
+ {% block styles %}
+  {{ bootstrap.load_css() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+  {% endblock %}  
 <title>DASAD Charity {{charity_name}}</title>
 </head>
 <body lang="en-GB"> 
-<button class="esc" onclick="
+{% block scripts %}
+{{bootstrap.load_js()}}
+{% endblock %}
+<button class="btn btn-danger" onclick="
   window.open('http://google.com', '_newtab');
   window.location.replace('http://google.com');
 ">Quick Exit</button>
 <h1>{{charity_name}}</h1>
 
 <div>
-        <a href='{{url}}'> {{url}} </a>
+        <a class="link-primary" href='{{url}}'> {{url}} </a>
         <br>
         <br>
         {{summary}}
@@ -20,26 +29,23 @@
 </div>
 
 <h2>Services</h2>
-<ul class=result>
+<div class="list-group">
 
     {% for s in service_list %}
-        <li>
-                <div class="card">
-                    {{s[1]}}
+                <div class="list-group-item card border-primary mb-3">
+                    <p style="card-text">{{s[1]}}</p>
                     <br>
                     <br>
-                    {{",".join(s[4])}}
+                    <p style="card-text">{{", ".join(s[4])}}</p>
                     <br>
-                    {{",".join(s[2])}}
+                    <b style="card-text">{{", ".join(s[2])}}</b>
                     <br>
-                    {{",".join(s[3])}}
+                    <b style="card-text">{{", ".join(s[3])}}</b>
                     <br>
                     <br>
                 </div>
-                <br>
-                </li>
     {% endfor %}
-</ul>
+</div>
 
 </body>
 </html>
